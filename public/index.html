@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiet Nook Goods — Ad Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #2D5A3C;
+      --deep-pine: #1D4029;
+      --sage: #E6EFE8;
+      --sage-border: #C5D8CA;
+      --white: #FFFFFF;
+      --ink: #1B241E;
+      --muted: #526357;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--sage);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: var(--forest);
+      color: var(--white);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--deep-pine);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .monogram {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--sage);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--sage-border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(27, 36, 30, 0.04);
+    }
+
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--deep-pine);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--sage);
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--sage-border);
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #FAFDFB;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: var(--white);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: var(--forest);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1.2rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-top: 0.25rem;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--deep-pine);
+    }
+
+    .brand-badge {
+      margin-top: 1.25rem;
+      padding: 0.85rem;
+      background: var(--sage);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--deep-pine);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .output-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .output-box {
+      background: #FAFDFB;
+      border: 1px solid var(--sage-border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .output-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+    }
+
+    .btn-copy {
+      background: var(--white);
+      color: var(--forest);
+      border: 1px solid var(--sage-border);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background: var(--sage);
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--deep-pine);
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-lockup">
+      <div class="monogram">Q</div>
+      <h1>Quiet Nook Goods</h1>
+    </div>
+    <p>Zero-Cost AI Ad Brief &amp; Script Generator • Malappuram, Kerala</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Ad Control Panel</h2>
+
+      <div class="form-group">
+        <label for="product">Craft Kit / Product</label>
+        <select id="product">
+          <option value="DIY Soy Wax Candle Making Kit">DIY Soy Wax Candle Making Kit</option>
+          <option value="Embroidery Hoop &amp; Threads Set">Embroidery Hoop &amp; Threads Set</option>
+          <option value="Wooden Floral Printing Blocks">Wooden Floral Printing Blocks</option>
+          <option value="Cozy Gift Box Bundle">Cozy Gift Box Bundle</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="angle">Ad Angle / Style</label>
+        <select id="angle">
+          <option value="asmr">Relaxing Slow-Living ASMR</option>
+          <option value="unboxing">Cozy Unboxing</option>
+          <option value="gift">Thoughtful Gift Idea</option>
+          <option value="hook">Problem / Solution (Screen-Free Evening)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option value="Instagram Reels & YouTube Shorts (9:16)">Instagram Reels &amp; YouTube Shorts (9:16)</option>
+          <option value="Instagram Story (9:16)">Instagram Story (9:16)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="duration">Target Length</label>
+        <select id="duration">
+          <option value="15">15 Seconds (Fast Reel/Short)</option>
+          <option value="20">20 Seconds (Storytelling)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="offer">Price / Offer / Special Note (Optional)</label>
+        <textarea id="offer" placeholder="e.g., Festive launch offer, ships from Malappuram, or limited stock..."></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="generateAdPack()">Generate Ad Pack</button>
+
+      <div class="brand-badge">
+        <strong>Locked Brand Style:</strong> Calm, slow-craft &amp; cozy living.<br />
+        <strong>Fonts:</strong> Cormorant Garamond &amp; Plus Jakarta Sans
+        <div class="swatches" title="Quiet Nook Goods Palette">
+          <div class="swatch" style="background:#2D5A3C" title="Forest Primary #2D5A3C"></div>
+          <div class="swatch" style="background:#1D4029" title="Deep Pine #1D4029"></div>
+          <div class="swatch" style="background:#E6EFE8" title="Soft Sage #E6EFE8"></div>
+          <div class="swatch" style="background:#FFFFFF" title="Crisp White #FFFFFF"></div>
+          <div class="swatch" style="background:#1B241E" title="Forest Charcoal #1B241E"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Generated Ad Pack</h2>
+      <div id="outputArea" class="empty-state">
+        <h3>Ready when you are.</h3>
+        <p>Select your product and ad angle on the left, then click <strong>Generate Ad Pack</strong> to get your voiceover script, AI video prompts, and social caption.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PRODUCT_DETAILS = {
+      "DIY Soy Wax Candle Making Kit": {
+        visuals: "natural soy wax flakes, glass jars, cotton wicks, pouring pitcher, warm candlelight",
+        action: "pouring warm melted soy wax into a clear glass jar on a wooden table",
+        benefit: "craft your own cozy, hand-poured candles at home"
+      },
+      "Embroidery Hoop & Threads Set": {
+        visuals: "3 wooden embroidery hoops, 20 colorful threads, needles, linen fabric, craft scissors",
+        action: "threading a needle and pulling a calm botanical stitch through natural linen",
+        benefit: "unwind with slow, mindful stitching after a long day"
+      },
+      "Wooden Floral Printing Blocks": {
+        visuals: "hand-carved wooden floral stamps, natural ink pad, cream cotton cloth, craft table",
+        action: "pressing a carved botanical wooden block onto soft linen to reveal a crisp floral print",
+        benefit: "turn plain fabric and paper into handmade botanical art"
+      },
+      "Cozy Gift Box Bundle": {
+        visuals: "kraft paper gift box tied with jute twine, Quiet Nook Goods label, dried botanicals",
+        action: "untying jute twine on a kraft gift box beside a sunlit window",
+        benefit: "give the gift of a calm, screen-free weekend"
+      }
+    };
+
+    const ANGLE_SCRIPTS = {
+      asmr: {
+        hook: "Pause the scrolling for a second. This is what a quiet evening actually sounds like.",
+        middle: (p, d) => `Inside the ${p}, you get everything you need to ${d.benefit}—no rushing, no screens, just slow craft.`,
+        cta: (offer) => `Bring home a calmer corner today.${offer ? " " + offer : ""} Shop at quietnookgoods.com.`
+      },
+      unboxing: {
+        hook: "Opening a little box of calm from Malappuram, Kerala.",
+        middle: (p, d) => `Let's unbox the ${p}. Packed thoughtfully with ${d.visuals}, ready for your next cozy afternoon.`,
+        cta: (offer) => `Ready to make your own quiet nook?${offer ? " " + offer : ""} Order yours at quietnookgoods.com.`
+      },
+      gift: {
+        hook: "Skip the boring gifts this time—give someone a whole peaceful afternoon.",
+        middle: (p, d) => `Our ${p} lets them ${d.benefit} right at their kitchen table. It's thoughtful, hands-on, and memorable.`,
+        cta: (offer) => `Send a little slow living to someone you love.${offer ? " " + offer : ""} Tap the link at quietnookgoods.com.`
+      },
+      hook: {
+        hook: "Tired of ending every single night staring at your phone?",
+        middle: (p, d) => `Swap an hour of scrolling for the ${p}. Everything is included so you can ${d.benefit} from day one.`,
+        cta: (offer) => `Start your slow-craft ritual tonight.${offer ? " " + offer : ""} Get yours at quietnookgoods.com.`
+      }
+    };
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = original, 1500);
+      });
+    }
+
+    function generateAdPack() {
+      const product = document.getElementById("product").value;
+      const angle = document.getElementById("angle").value;
+      const platform = document.getElementById("platform").value;
+      const duration = document.getElementById("duration").value;
+      const offer = document.getElementById("offer").value.trim();
+
+      const d = PRODUCT_DETAILS[product];
+      const s = ANGLE_SCRIPTS[angle];
+
+      const script = `[0–3s HOOK]\n"${s.hook}"\n\n[3–${duration - 4}s BODY]\n"${s.middle(product, d)}"\n\n[${duration - 4}–${duration}s CTA]\n"${s.cta(offer)}"`;
+
+      const prompts = `SCENE 1 (0–3s | Hook):\nVertical 9:16 video, soft morning window light over a warm wooden craft table in a calm home. Close-up of a kraft gift box tied with twine, surrounded by dried flowers and soft sage (#E6EFE8) linen. Slow, gentle camera push-in.\n\nSCENE 2 (3–9s | Craft Action):\nVertical 9:16 cinematic shot, hands ${d.action}. Natural daylight, shallow depth of field, cozy slow-living mood, muted forest green (#2D5A3C) and earthy wood tones.\n\nSCENE 3 (9–${duration - 4}s | Product Flat-lay):\nVertical 9:16 overhead shot showing ${d.visuals} neatly arranged on soft cream linen with calm breathing room.\n\nSCENE 4 (${duration - 4}–${duration}s | End Card):\nDeep pine (#1D4029) and soft sage (#E6EFE8) end frame with space for the Q monogram, "Quiet Nook Goods", and "quietnookgoods.com".`;
+
+      const caption = `Slow down and make something with your hands today. ✨\n\nOur ${product} has everything you need to ${d.benefit}.${offer ? "\n\n" + offer : ""}\n\nShop the kit at quietnookgoods.com 🌿\n@quietnookgoods | Malappuram, Kerala\n\n#QuietNookGoods #SlowLiving #CraftKit #CozyHome #HandmadeIndia #DIYCrafts #MindfulLiving #KeralaSmallBusiness`;
+
+      const capcutGuide = `1. Format: ${platform} (1080×1920, 30fps)\n2. Voiceover: Paste Script above into CapCut AI Voice (calm, warm voice) or ElevenLabs.\n3. Music: Soft acoustic guitar or cozy lo-fi (keep volume around 12–15%).\n4. Captions: Auto Captions in Plus Jakarta Sans (white text with #2D5A3C highlight).\n5. Title Hook: Cormorant Garamond serif.\n6. Logo: Place Q monogram cleanly in top corner with breathing room.`;
+
+      document.getElementById("outputArea").className = "output-stack";
+      document.getElementById("outputArea").innerHTML = `
+        <div class="output-box">
+          <div class="output-header">
+            <span class="output-title">1. Voiceover Script (${duration}s)</span>
+            <button class="btn-copy" onclick="copyText('out-script', this)">Copy</button>
+          </div>
+          <pre id="out-script">${script}</pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">
+            <span class="output-title">2. Free AI Video Prompts (Kling / Google Flow)</span>
+            <button class="btn-copy" onclick="copyText('out-prompts', this)">Copy</button>
+          </div>
+          <pre id="out-prompts">${prompts}</pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">
+            <span class="output-title">3. Instagram &amp; YouTube Caption</span>
+            <button class="btn-copy" onclick="copyText('out-caption', this)">Copy</button>
+          </div>
+          <pre id="out-caption">${caption}</pre>
+        </div>
+
+        <div class="output-box">
+          <div class="output-header">
+            <span class="output-title">4. CapCut Assembly Checklist</span>
+            <button class="btn-copy" onclick="copyText('out-guide', this)">Copy</button>
+          </div>
+          <pre id="out-guide">${capcutGuide}</pre>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

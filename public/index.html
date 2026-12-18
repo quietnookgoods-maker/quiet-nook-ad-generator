@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quiet Nook Goods — Ad Generator</title>
+  <title>Quiet Nook Goods — Ad Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,16 +13,14 @@
       --deep-pine: #1D4029;
       --sage: #E6EFE8;
       --sage-border: #C5D8CA;
+      --cream: #F8F5F0;
       --white: #FFFFFF;
       --ink: #1B241E;
       --muted: #526357;
+      --gold: #C8A96A;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -35,7 +33,7 @@
     header {
       background-color: var(--forest);
       color: var(--white);
-      padding: 1.75rem 1.5rem;
+      padding: 1.4rem 1.5rem;
       text-align: center;
       border-bottom: 4px solid var(--deep-pine);
     }
@@ -43,58 +41,57 @@
     .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 0.9rem;
-      margin-bottom: 0.35rem;
+      gap: 0.85rem;
+      margin-bottom: 0.25rem;
     }
 
     .monogram {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border: 1.5px solid var(--white);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 600;
       line-height: 1;
     }
 
     header h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
+      font-size: 2rem;
       font-weight: 600;
       letter-spacing: 0.02em;
     }
 
     header p {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: var(--sage);
     }
 
     main {
-      max-width: 1080px;
-      margin: 2rem auto;
+      max-width: 1200px;
+      margin: 1.75rem auto;
       padding: 0 1.25rem 3rem;
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 390px 1fr;
       gap: 1.5rem;
+      align-items: start;
     }
 
-    @media (max-width: 860px) {
-      main {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
     }
 
     .card {
       background: var(--white);
       border: 1px solid var(--sage-border);
       border-radius: 14px;
-      padding: 1.5rem;
+      padding: 1.4rem;
       box-shadow: 0 4px 16px rgba(27, 36, 30, 0.04);
     }
 
@@ -103,34 +100,31 @@
       font-size: 1.55rem;
       color: var(--deep-pine);
       margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.45rem;
       border-bottom: 1px solid var(--sage);
     }
 
-    .form-group {
-      margin-bottom: 1.1rem;
-    }
+    .form-group { margin-bottom: 0.95rem; }
 
     label {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
-    select, input, textarea {
+    select, input[type="text"], textarea {
       width: 100%;
-      padding: 0.7rem 0.85rem;
+      padding: 0.65rem 0.8rem;
       border: 1px solid var(--sage-border);
       border-radius: 8px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--ink);
       background: #FAFDFB;
-      transition: border-color 0.2s;
     }
 
     select:focus, input:focus, textarea:focus {
@@ -139,9 +133,20 @@
       background: var(--white);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 80px;
+    input[type="file"] {
+      width: 100%;
+      font-size: 0.84rem;
+      padding: 0.5rem;
+      background: var(--sage);
+      border: 1px dashed var(--forest);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
     }
 
     .btn-primary {
@@ -150,63 +155,119 @@
       color: var(--white);
       border: none;
       border-radius: 8px;
-      padding: 0.85rem 1.2rem;
+      padding: 0.82rem 1rem;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.2s;
-      margin-top: 0.25rem;
+      margin-top: 0.35rem;
     }
 
-    .btn-primary:hover {
-      background-color: var(--deep-pine);
-    }
+    .btn-primary:hover { background-color: var(--deep-pine); }
 
-    .brand-badge {
-      margin-top: 1.25rem;
-      padding: 0.85rem;
-      background: var(--sage);
+    .btn-secondary {
+      width: 100%;
+      background-color: var(--white);
+      color: var(--forest);
+      border: 1.5px solid var(--forest);
       border-radius: 8px;
-      font-size: 0.8rem;
-      color: var(--deep-pine);
-    }
-
-    .swatches {
-      display: flex;
-      gap: 0.45rem;
+      padding: 0.75rem 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
       margin-top: 0.5rem;
     }
 
-    .swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      border: 1px solid rgba(0, 0, 0, 0.12);
+    .btn-secondary:hover { background-color: var(--sage); }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 0.75rem;
     }
 
-    .output-stack {
+    .tab-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--sage-border);
+      background: #FAFDFB;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+
+    .canvas-stage {
+      background: #1B241E;
+      border-radius: 12px;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
     }
+
+    #adCanvas {
+      max-width: 100%;
+      max-height: 560px;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      background: var(--cream);
+    }
+
+    .stage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .stage-actions button {
+      width: auto;
+      margin-top: 0;
+      padding: 0.65rem 1.2rem;
+    }
+
+    #videoStatus {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--deep-pine);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
 
     .output-box {
       background: #FAFDFB;
       border: 1px solid var(--sage-border);
       border-radius: 10px;
-      padding: 1rem 1.1rem;
+      padding: 0.95rem 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .output-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.5rem;
     }
 
     .output-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -218,36 +279,19 @@
       color: var(--forest);
       border: 1px solid var(--sage-border);
       border-radius: 6px;
-      padding: 0.3rem 0.65rem;
+      padding: 0.25rem 0.6rem;
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .btn-copy:hover {
-      background: var(--sage);
     }
 
     pre {
       white-space: pre-wrap;
       word-wrap: break-word;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.88rem;
-      line-height: 1.6;
+      font-size: 0.86rem;
+      line-height: 1.55;
       color: var(--ink);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--muted);
-    }
-
-    .empty-state h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      color: var(--deep-pine);
-      margin-bottom: 0.4rem;
     }
   </style>
 </head>
@@ -257,187 +301,436 @@
       <div class="monogram">Q</div>
       <h1>Quiet Nook Goods</h1>
     </div>
-    <p>Zero-Cost AI Ad Brief &amp; Script Generator • Malappuram, Kerala</p>
+    <p>Zero-Cost Ad Studio • Image &amp; Video Ad Maker • Malappuram, Kerala</p>
   </header>
 
   <main>
     <section class="card">
-      <h2>Ad Control Panel</h2>
+      <h2>Ad Designer</h2>
 
       <div class="form-group">
         <label for="product">Craft Kit / Product</label>
-        <select id="product">
+        <select id="product" onchange="applyPreset()">
           <option value="DIY Soy Wax Candle Making Kit">DIY Soy Wax Candle Making Kit</option>
-          <option value="Embroidery Hoop &amp; Threads Set">Embroidery Hoop &amp; Threads Set</option>
+          <option value="Embroidery Hoop & Threads Set">Embroidery Hoop &amp; Threads Set</option>
           <option value="Wooden Floral Printing Blocks">Wooden Floral Printing Blocks</option>
           <option value="Cozy Gift Box Bundle">Cozy Gift Box Bundle</option>
         </select>
       </div>
 
-      <div class="form-group">
-        <label for="angle">Ad Angle / Style</label>
-        <select id="angle">
-          <option value="asmr">Relaxing Slow-Living ASMR</option>
-          <option value="unboxing">Cozy Unboxing</option>
-          <option value="gift">Thoughtful Gift Idea</option>
-          <option value="hook">Problem / Solution (Screen-Free Evening)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="platform">Platform</label>
-        <select id="platform">
-          <option value="Instagram Reels & YouTube Shorts (9:16)">Instagram Reels &amp; YouTube Shorts (9:16)</option>
-          <option value="Instagram Story (9:16)">Instagram Story (9:16)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="duration">Target Length</label>
-        <select id="duration">
-          <option value="15">15 Seconds (Fast Reel/Short)</option>
-          <option value="20">20 Seconds (Storytelling)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="offer">Price / Offer / Special Note (Optional)</label>
-        <textarea id="offer" placeholder="e.g., Festive launch offer, ships from Malappuram, or limited stock..."></textarea>
-      </div>
-
-      <button class="btn-primary" onclick="generateAdPack()">Generate Ad Pack</button>
-
-      <div class="brand-badge">
-        <strong>Locked Brand Style:</strong> Calm, slow-craft &amp; cozy living.<br />
-        <strong>Fonts:</strong> Cormorant Garamond &amp; Plus Jakarta Sans
-        <div class="swatches" title="Quiet Nook Goods Palette">
-          <div class="swatch" style="background:#2D5A3C" title="Forest Primary #2D5A3C"></div>
-          <div class="swatch" style="background:#1D4029" title="Deep Pine #1D4029"></div>
-          <div class="swatch" style="background:#E6EFE8" title="Soft Sage #E6EFE8"></div>
-          <div class="swatch" style="background:#FFFFFF" title="Crisp White #FFFFFF"></div>
-          <div class="swatch" style="background:#1B241E" title="Forest Charcoal #1B241E"></div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="format">Ad Size</label>
+          <select id="format" onchange="drawAd()">
+            <option value="9x16">9:16 Reel / Story (1080×1920)</option>
+            <option value="1x1">1:1 Square Post (1080×1080)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="theme">Visual Style</label>
+          <select id="theme" onchange="drawAd()">
+            <option value="editorial">Warm Forest Editorial</option>
+            <option value="sage">Minimal Soft Sage</option>
+            <option value="dark">Deep Pine Luxury</option>
+          </select>
         </div>
       </div>
+
+      <div class="form-group">
+        <label for="photoUpload">Upload Product Photo (Optional — Recommended)</label>
+        <input type="file" id="photoUpload" accept="image/*" onchange="handlePhoto(event)" />
+      </div>
+
+      <div class="form-group">
+        <label for="headline">Main Headline Hook</label>
+        <input type="text" id="headline" value="Turn a quiet evening into a warm memory." oninput="drawAd()" />
+      </div>
+
+      <div class="form-group">
+        <label for="subhead">Subheadline / Benefit</label>
+        <input type="text" id="subhead" value="Everything you need to hand-pour cozy soy wax candles at home." oninput="drawAd()" />
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="badge">Badge / Offer</label>
+          <input type="text" id="badge" value="SHIPS FROM KERALA" oninput="drawAd()" />
+        </div>
+        <div class="form-group">
+          <label for="cta">Button Text</label>
+          <input type="text" id="cta" value="SHOP NOW" oninput="drawAd()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="priceNote">Price / Promo Line (Optional)</label>
+        <input type="text" id="priceNote" value="quietnookgoods.com" oninput="drawAd()" />
+      </div>
+
+      <button class="btn-primary" onclick="downloadPNG()">Download Ad Image (PNG)</button>
+      <button class="btn-secondary" id="recordBtn" onclick="exportVideoAd()">Render 10s Video Ad (.WebM)</button>
+      <div id="videoStatus"></div>
     </section>
 
     <section class="card">
-      <h2>Generated Ad Pack</h2>
-      <div id="outputArea" class="empty-state">
-        <h3>Ready when you are.</h3>
-        <p>Select your product and ad angle on the left, then click <strong>Generate Ad Pack</strong> to get your voiceover script, AI video prompts, and social caption.</p>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabVisualBtn" onclick="switchTab('visual')">Live Ad Preview</button>
+        <button class="tab-btn" id="tabCopyBtn" onclick="switchTab('copy')">Script, AI Prompts &amp; Caption</button>
+      </div>
+
+      <div id="visualPanel">
+        <div class="canvas-stage">
+          <canvas id="adCanvas" width="1080" height="1920"></canvas>
+        </div>
+        <div class="stage-actions">
+          <button class="btn-primary" onclick="downloadPNG()">Save High-Res PNG</button>
+          <button class="btn-secondary" onclick="exportVideoAd()">Create 10s Animated Video</button>
+        </div>
+      </div>
+
+      <div id="copyPanel" class="hidden">
+        <div class="output-box">
+          <div class="output-header">
+            <span class="output-title">15s Voiceover Script</span>
+            <button class="btn-copy" onclick="copyText('out-script', this)">Copy</button>
+          </div>
+          <pre id="out-script"></pre>
+        </div>
+        <div class="output-box">
+          <div class="output-header">
+            <span class="output-title">Instagram Reels &amp; Shorts Caption</span>
+            <button class="btn-copy" onclick="copyText('out-caption', this)">Copy</button>
+          </div>
+          <pre id="out-caption"></pre>
+        </div>
+        <div class="output-box">
+          <div class="output-header">
+            <span class="output-title">AI Video Prompt (For Kling / Runway / Flow)</span>
+            <button class="btn-copy" onclick="copyText('out-prompt', this)">Copy</button>
+          </div>
+          <pre id="out-prompt"></pre>
+        </div>
       </div>
     </section>
   </main>
 
   <script>
-    const PRODUCT_DETAILS = {
+    const PRESETS = {
       "DIY Soy Wax Candle Making Kit": {
-        visuals: "natural soy wax flakes, glass jars, cotton wicks, pouring pitcher, warm candlelight",
-        action: "pouring warm melted soy wax into a clear glass jar on a wooden table",
-        benefit: "craft your own cozy, hand-poured candles at home"
+        headline: "Turn a quiet evening into a warm memory.",
+        subhead: "Everything you need to hand-pour cozy soy wax candles at home.",
+        badge: "SHIPS FROM KERALA",
+        prompt: "Vertical 9:16 video, hands pouring warm melted soy wax into a clear glass jar on a wooden craft table in morning sunlight, muted forest green linen, calm slow-living aesthetic."
       },
       "Embroidery Hoop & Threads Set": {
-        visuals: "3 wooden embroidery hoops, 20 colorful threads, needles, linen fabric, craft scissors",
-        action: "threading a needle and pulling a calm botanical stitch through natural linen",
-        benefit: "unwind with slow, mindful stitching after a long day"
+        headline: "Pause scrolling. Start slow stitching.",
+        subhead: "3 wooden hoops, 20 vibrant threads & craft tools for peaceful nights.",
+        badge: "BEGINNER FRIENDLY",
+        prompt: "Vertical 9:16 cinematic shot, hands pulling a calm botanical embroidery stitch through cream linen inside a wooden hoop, natural window light, cozy home atmosphere."
       },
       "Wooden Floral Printing Blocks": {
-        visuals: "hand-carved wooden floral stamps, natural ink pad, cream cotton cloth, craft table",
-        action: "pressing a carved botanical wooden block onto soft linen to reveal a crisp floral print",
-        benefit: "turn plain fabric and paper into handmade botanical art"
+        headline: "Make plain linen look handmade.",
+        subhead: "Hand-carved botanical wooden stamps for fabric, journals & gifts.",
+        badge: "ARTISAN CRAFT",
+        prompt: "Vertical 9:16 overhead shot, pressing a carved wooden floral stamp onto natural cream cotton fabric to reveal a crisp botanical print, warm earthy tones."
       },
       "Cozy Gift Box Bundle": {
-        visuals: "kraft paper gift box tied with jute twine, Quiet Nook Goods label, dried botanicals",
-        action: "untying jute twine on a kraft gift box beside a sunlit window",
-        benefit: "give the gift of a calm, screen-free weekend"
+        headline: "Give a peaceful, screen-free weekend.",
+        subhead: "Thoughtfully packed craft kits ready for birthdays & festive gifting.",
+        badge: "GIFT READY",
+        prompt: "Vertical 9:16 shot, untying jute twine on a kraft gift box beside dried botanicals and soft sage linen, warm morning light, gentle camera push-in."
       }
     };
 
-    const ANGLE_SCRIPTS = {
-      asmr: {
-        hook: "Pause the scrolling for a second. This is what a quiet evening actually sounds like.",
-        middle: (p, d) => `Inside the ${p}, you get everything you need to ${d.benefit}—no rushing, no screens, just slow craft.`,
-        cta: (offer) => `Bring home a calmer corner today.${offer ? " " + offer : ""} Shop at quietnookgoods.com.`
-      },
-      unboxing: {
-        hook: "Opening a little box of calm from Malappuram, Kerala.",
-        middle: (p, d) => `Let's unbox the ${p}. Packed thoughtfully with ${d.visuals}, ready for your next cozy afternoon.`,
-        cta: (offer) => `Ready to make your own quiet nook?${offer ? " " + offer : ""} Order yours at quietnookgoods.com.`
-      },
-      gift: {
-        hook: "Skip the boring gifts this time—give someone a whole peaceful afternoon.",
-        middle: (p, d) => `Our ${p} lets them ${d.benefit} right at their kitchen table. It's thoughtful, hands-on, and memorable.`,
-        cta: (offer) => `Send a little slow living to someone you love.${offer ? " " + offer : ""} Tap the link at quietnookgoods.com.`
-      },
-      hook: {
-        hook: "Tired of ending every single night staring at your phone?",
-        middle: (p, d) => `Swap an hour of scrolling for the ${p}. Everything is included so you can ${d.benefit} from day one.`,
-        cta: (offer) => `Start your slow-craft ritual tonight.${offer ? " " + offer : ""} Get yours at quietnookgoods.com.`
+    let uploadedImg = null;
+    let isRecording = false;
+
+    function switchTab(tab) {
+      document.getElementById('visualPanel').classList.toggle('hidden', tab !== 'visual');
+      document.getElementById('copyPanel').classList.toggle('hidden', tab !== 'copy');
+      document.getElementById('tabVisualBtn').classList.toggle('active', tab === 'visual');
+      document.getElementById('tabCopyBtn').classList.toggle('active', tab === 'copy');
+      if (tab === 'copy') updateCopy();
+    }
+
+    function applyPreset() {
+      const p = document.getElementById('product').value;
+      const preset = PRESETS[p];
+      document.getElementById('headline').value = preset.headline;
+      document.getElementById('subhead').value = preset.subhead;
+      document.getElementById('badge').value = preset.badge;
+      updateCopy();
+      drawAd();
+    }
+
+    function handlePhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          uploadedImg = img;
+          drawAd();
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          lines.push(line.trim());
+          line = words[i] + ' ';
+        } else {
+          line = test;
+        }
       }
-    };
+      lines.push(line.trim());
+      return lines;
+    }
+
+    function drawAd(progress = 0) {
+      const canvas = document.getElementById('adCanvas');
+      const ctx = canvas.getContext('2d');
+      const format = document.getElementById('format').value;
+      const theme = document.getElementById('theme').value;
+
+      const W = 1080;
+      const H = format === '9x16' ? 1920 : 1080;
+      if (canvas.width !== W || canvas.height !== H) {
+        canvas.width = W;
+        canvas.height = H;
+      }
+
+      const headline = document.getElementById('headline').value;
+      const subhead = document.getElementById('subhead').value;
+      const badge = document.getElementById('badge').value;
+      const cta = document.getElementById('cta').value;
+      const priceNote = document.getElementById('priceNote').value;
+      const product = document.getElementById('product').value;
+
+      // Theme palettes
+      const palettes = {
+        editorial: { bg: '#2D5A3C', card: '#F8F5F0', text: '#FFFFFF', sub: '#E6EFE8', accent: '#C8A96A', btnBg: '#F8F5F0', btnTxt: '#1D4029' },
+        sage: { bg: '#E6EFE8', card: '#FFFFFF', text: '#1D4029', sub: '#526357', accent: '#2D5A3C', btnBg: '#2D5A3C', btnTxt: '#FFFFFF' },
+        dark: { bg: '#1D4029', card: '#2D5A3C', text: '#FFFFFF', sub: '#C5D8CA', accent: '#C8A96A', btnBg: '#C8A96A', btnTxt: '#1B241E' }
+      };
+      const pal = palettes[theme];
+
+      // Background
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle botanical frame border
+      ctx.strokeStyle = theme === 'sage' ? 'rgba(45,90,60,0.22)' : 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      // Top Q Monogram + Brand Name
+      const topY = format === '9x16' ? 120 : 88;
+      ctx.beginPath();
+      ctx.arc(W / 2, topY, 34, 0, Math.PI * 2);
+      ctx.strokeStyle = pal.text;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = pal.text;
+      ctx.font = '600 42px "Cormorant Garamond", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Q', W / 2, topY + 2);
+
+      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+      ctx.letterSpacing = '3px';
+      ctx.fillText('QUIET NOOK GOODS', W / 2, topY + 62);
+
+      // Badge pill
+      if (badge.trim()) {
+        const badgeY = format === '9x16' ? 238 : 190;
+        ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+        const bw = ctx.measureText(badge.toUpperCase()).width + 52;
+        ctx.fillStyle = pal.accent;
+        ctx.beginPath();
+        ctx.roundRect((W - bw) / 2, badgeY - 22, bw, 44, 22);
+        ctx.fill();
+        ctx.fillStyle = theme === 'sage' ? '#FFFFFF' : '#1B241E';
+        ctx.fillText(badge.toUpperCase(), W / 2, badgeY + 1);
+      }
+
+      // Product Photo / Visual Window
+      const imgX = 96;
+      const imgY = format === '9x16' ? 310 : 240;
+      const imgW = W - 192;
+      const imgH = format === '9x16' ? 860 : 420;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(imgX, imgY, imgW, imgH, 24);
+      ctx.clip();
+
+      if (uploadedImg) {
+        // Ken Burns slow zoom when animating video
+        const scale = 1 + progress * 0.12;
+        const ir = uploadedImg.width / uploadedImg.height;
+        const br = imgW / imgH;
+        let dw, dh;
+        if (ir > br) { dh = imgH * scale; dw = dh * ir; }
+        else { dw = imgW * scale; dh = dw / ir; }
+        ctx.drawImage(uploadedImg, imgX + (imgW - dw) / 2, imgY + (imgH - dh) / 2, dw, dh);
+      } else {
+        // Clean botanical fallback artwork
+        const grad = ctx.createLinearGradient(imgX, imgY, imgX + imgW, imgY + imgH);
+        grad.addColorStop(0, '#D7E5DA');
+        grad.addColorStop(1, '#B8CEBE');
+        ctx.fillStyle = grad;
+        ctx.fillRect(imgX, imgY, imgW, imgH);
+
+        ctx.fillStyle = '#1D4029';
+        ctx.font = 'italic 54px "Cormorant Garamond", serif';
+        ctx.fillText(product, W / 2, imgY + imgH / 2 - 20);
+        ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#2D5A3C';
+        ctx.fillText('Upload your product photo on the left', W / 2, imgY + imgH / 2 + 45);
+      }
+      ctx.restore();
+
+      // Headline
+      const textAlpha = progress === 0 ? 1 : Math.min(1, progress * 3.5);
+      ctx.save();
+      ctx.globalAlpha = textAlpha;
+
+      const headY = format === '9x16' ? 1275 : 735;
+      ctx.fillStyle = pal.text;
+      ctx.font = format === '9x16' ? '600 76px "Cormorant Garamond", serif' : '600 54px "Cormorant Garamond", serif';
+      const headLines = wrapText(ctx, headline, W - 160);
+      headLines.forEach((line, idx) => {
+        ctx.fillText(line, W / 2, headY + idx * (format === '9x16' ? 84 : 60));
+      });
+
+      // Subheadline
+      const subY = headY + headLines.length * (format === '9x16' ? 84 : 60) + (format === '9x16' ? 28 : 16);
+      ctx.fillStyle = pal.sub;
+      ctx.font = format === '9x16' ? '400 32px "Plus Jakarta Sans", sans-serif' : '400 24px "Plus Jakarta Sans", sans-serif';
+      const subLines = wrapText(ctx, subhead, W - 200);
+      subLines.forEach((line, idx) => {
+        ctx.fillText(line, W / 2, subY + idx * (format === '9x16' ? 44 : 32));
+      });
+
+      // CTA Button
+      const btnW = 380;
+      const btnH = format === '9x16' ? 88 : 68;
+      const btnY = format === '9x16' ? H - 270 : H - 150;
+      ctx.fillStyle = pal.btnBg;
+      ctx.beginPath();
+      ctx.roundRect((W - btnW) / 2, btnY, btnW, btnH, btnH / 2);
+      ctx.fill();
+
+      ctx.fillStyle = pal.btnTxt;
+      ctx.font = format === '9x16' ? '700 30px "Plus Jakarta Sans", sans-serif' : '700 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(cta.toUpperCase(), W / 2, btnY + btnH / 2 + 1);
+
+      // Footer / URL
+      if (priceNote.trim()) {
+        ctx.fillStyle = pal.sub;
+        ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(priceNote, W / 2, btnY + btnH + 46);
+      }
+
+      ctx.restore();
+    }
+
+    function downloadPNG() {
+      drawAd(0);
+      const canvas = document.getElementById('adCanvas');
+      const link = document.createElement('a');
+      link.download = `quiet-nook-goods-ad-${document.getElementById('format').value}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function exportVideoAd() {
+      if (isRecording) return;
+      const status = document.getElementById('videoStatus');
+      const canvas = document.getElementById('adCanvas');
+
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        status.innerText = 'Video recording is not supported in this browser. Try Chrome or Edge.';
+        return;
+      }
+
+      isRecording = true;
+      status.innerText = 'Rendering 10s animated video ad... please wait (keep this tab open).';
+
+      const stream = canvas.captureStream(30);
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType });
+      const chunks = [];
+
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'quiet-nook-goods-video-ad.webm';
+        a.click();
+        URL.revokeObjectURL(url);
+        isRecording = false;
+        status.innerText = 'Done! Your 10s video ad has been downloaded.';
+      };
+
+      recorder.start();
+      const durationMs = 10000;
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(1, elapsed / durationMs);
+        drawAd(progress);
+        if (elapsed < durationMs) {
+          requestAnimationFrame(tick);
+        } else {
+          recorder.stop();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function updateCopy() {
+      const product = document.getElementById('product').value;
+      const headline = document.getElementById('headline').value;
+      const subhead = document.getElementById('subhead').value;
+      const preset = PRESETS[product];
+
+      document.getElementById('out-script').innerText =
+        `[0–3s HOOK]\n"${headline}"\n\n[3–11s BODY]\n"Meet our ${product}. ${subhead}"\n\n[11–15s CTA]\n"Bring home a calmer corner today. Shop at quietnookgoods.com."`;
+
+      document.getElementById('out-caption').innerText =
+        `${headline} ✨\n\n${subhead}\n\nShop the ${product} at quietnookgoods.com 🌿\n@quietnookgoods | Malappuram, Kerala\n\n#QuietNookGoods #SlowLiving #CraftKit #CozyHome #HandmadeIndia #DIYCrafts #KeralaSmallBusiness`;
+
+      document.getElementById('out-prompt').innerText = preset.prompt;
+    }
 
     function copyText(id, btn) {
-      const text = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const original = btn.innerText;
-        btn.innerText = "Copied!";
-        setTimeout(() => btn.innerText = original, 1500);
+      navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => {
+        const old = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = old, 1500);
       });
     }
 
-    function generateAdPack() {
-      const product = document.getElementById("product").value;
-      const angle = document.getElementById("angle").value;
-      const platform = document.getElementById("platform").value;
-      const duration = document.getElementById("duration").value;
-      const offer = document.getElementById("offer").value.trim();
-
-      const d = PRODUCT_DETAILS[product];
-      const s = ANGLE_SCRIPTS[angle];
-
-      const script = `[0–3s HOOK]\n"${s.hook}"\n\n[3–${duration - 4}s BODY]\n"${s.middle(product, d)}"\n\n[${duration - 4}–${duration}s CTA]\n"${s.cta(offer)}"`;
-
-      const prompts = `SCENE 1 (0–3s | Hook):\nVertical 9:16 video, soft morning window light over a warm wooden craft table in a calm home. Close-up of a kraft gift box tied with twine, surrounded by dried flowers and soft sage (#E6EFE8) linen. Slow, gentle camera push-in.\n\nSCENE 2 (3–9s | Craft Action):\nVertical 9:16 cinematic shot, hands ${d.action}. Natural daylight, shallow depth of field, cozy slow-living mood, muted forest green (#2D5A3C) and earthy wood tones.\n\nSCENE 3 (9–${duration - 4}s | Product Flat-lay):\nVertical 9:16 overhead shot showing ${d.visuals} neatly arranged on soft cream linen with calm breathing room.\n\nSCENE 4 (${duration - 4}–${duration}s | End Card):\nDeep pine (#1D4029) and soft sage (#E6EFE8) end frame with space for the Q monogram, "Quiet Nook Goods", and "quietnookgoods.com".`;
-
-      const caption = `Slow down and make something with your hands today. ✨\n\nOur ${product} has everything you need to ${d.benefit}.${offer ? "\n\n" + offer : ""}\n\nShop the kit at quietnookgoods.com 🌿\n@quietnookgoods | Malappuram, Kerala\n\n#QuietNookGoods #SlowLiving #CraftKit #CozyHome #HandmadeIndia #DIYCrafts #MindfulLiving #KeralaSmallBusiness`;
-
-      const capcutGuide = `1. Format: ${platform} (1080×1920, 30fps)\n2. Voiceover: Paste Script above into CapCut AI Voice (calm, warm voice) or ElevenLabs.\n3. Music: Soft acoustic guitar or cozy lo-fi (keep volume around 12–15%).\n4. Captions: Auto Captions in Plus Jakarta Sans (white text with #2D5A3C highlight).\n5. Title Hook: Cormorant Garamond serif.\n6. Logo: Place Q monogram cleanly in top corner with breathing room.`;
-
-      document.getElementById("outputArea").className = "output-stack";
-      document.getElementById("outputArea").innerHTML = `
-        <div class="output-box">
-          <div class="output-header">
-            <span class="output-title">1. Voiceover Script (${duration}s)</span>
-            <button class="btn-copy" onclick="copyText('out-script', this)">Copy</button>
-          </div>
-          <pre id="out-script">${script}</pre>
-        </div>
-
-        <div class="output-box">
-          <div class="output-header">
-            <span class="output-title">2. Free AI Video Prompts (Kling / Google Flow)</span>
-            <button class="btn-copy" onclick="copyText('out-prompts', this)">Copy</button>
-          </div>
-          <pre id="out-prompts">${prompts}</pre>
-        </div>
-
-        <div class="output-box">
-          <div class="output-header">
-            <span class="output-title">3. Instagram &amp; YouTube Caption</span>
-            <button class="btn-copy" onclick="copyText('out-caption', this)">Copy</button>
-          </div>
-          <pre id="out-caption">${caption}</pre>
-        </div>
-
-        <div class="output-box">
-          <div class="output-header">
-            <span class="output-title">4. CapCut Assembly Checklist</span>
-            <button class="btn-copy" onclick="copyText('out-guide', this)">Copy</button>
-          </div>
-          <pre id="out-guide">${capcutGuide}</pre>
-        </div>
-      `;
-    }
+    document.fonts.ready.then(() => {
+      updateCopy();
+      drawAd(0);
+    });
   </script>
 </body>
 </html>
